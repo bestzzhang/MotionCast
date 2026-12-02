@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="MotionMem forecasts future trajectories and uses them as dynamic memory for long-horizon video generation.">
-  <meta name="keywords" content="MotionMem, video generation, dynamic memory, trajectory forecasting, world model">
+  <meta name="description" content="MotionCast forecasts future trajectories and uses them as dynamic memory for long-horizon video generation.">
+  <meta name="keywords" content="MotionCast, video generation, dynamic memory, trajectory forecasting, world model">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MotionMem</title>
+  <title>MotionCast</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -29,7 +29,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">MotionMem: Future Trajectory Forecasting<br>as Dynamic Memory for Video Generation</h1>
+          <h1 class="title is-1 publication-title">MotionCast: Motion Forecasting<br>for Dynamic Memory in Real-Time World Models</h1>
 
           <div class="is-size-5 publication-authors">
             <span class="author-block">
@@ -50,6 +50,9 @@
               <a href="https://yzszy.github.io/" target="_blank">Zesong Yang</a><sup>4</sup>,
             </span>
             <span class="author-block">
+              <a href="https://aawangas.github.io/" target="_blank">Anbang Wang</a><sup>5</sup>,
+            </span>
+            <span class="author-block">
               <a href="https://yuhaoliu7456.github.io/" target="_blank">Yuhao Liu</a><sup>1</sup>,
             </span>
             <span class="author-block">
@@ -61,7 +64,8 @@
             <span class="author-block"><sup>1</sup>City University of Hong Kong,</span>
             <span class="author-block"><sup>2</sup>Southeast University,</span>
             <span class="author-block"><sup>3</sup>Xiamen University,</span>
-            <span class="author-block"><sup>4</sup>Zhejiang University</span>
+            <span class="author-block"><sup>4</sup>Zhejiang University,</span>
+            <span class="author-block"><sup>5</sup>The Hong Kong University of Science and Technology</span>
           </div>
 
           <div class="column has-text-centered">
@@ -111,7 +115,7 @@
         </div>
       </div>
       <p class="caption">
-        MotionMem keeps scenes and dynamic subjects consistent while generating video chunk by chunk. The camera path is shown beside each result. The trajectory of each dynamic object is predicted explicitly and used to guide generation.
+        MotionCast keeps scenes and dynamic subjects consistent while generating video chunk by chunk. The camera path is shown beside each result. The trajectory of each dynamic object is predicted explicitly and used to guide generation.
       </p>
     </div>
   </div>
@@ -124,7 +128,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Long-horizon world generation requires models to both preserve past observations and reason about how the world evolves over time. Existing memory mechanisms are effective for recalling static scenes, but are less suited to dynamic entities whose future states must be inferred before historical information can be reused. We propose MotionMem, a unified plan–retrieve–generate framework that explicitly couples future-state prediction with memory retrieval. MotionMem jointly models RGB videos and instance-level track maps, predicting future trajectories with only a single denoising step as a lightweight motion plan, which is then used to retrieve and align relevant historical appearance for subsequent RGB generation. Trajectory-Guided Dynamic Memory uses the predicted motion to retrieve and place historical object appearance alongside camera-aligned scene memory. We further distill MotionMem into a causal few-step streaming generator for efficient interactive generation. Experiments demonstrate improved long-term consistency in both scene recall and dynamic evolution, while preserving these advantages under real-time streaming generation.
+            Long-horizon world generation requires models to both preserve past observations and reason about how the world evolves over time. Existing memory mechanisms are effective for recalling static scenes, but are less suited to dynamic entities whose future states must be inferred before historical information can be reused. We propose MotionCast, a unified plan–retrieve–generate framework that explicitly couples future-state prediction with memory retrieval. MotionCast jointly models RGB videos and instance-level track maps, predicting future trajectories with only a single denoising step as a lightweight motion plan, which is then used to retrieve and align relevant historical appearance for subsequent RGB generation. Trajectory-Guided Dynamic Memory uses the predicted motion to retrieve and place historical object appearance alongside camera-aligned scene memory. We further distill MotionCast into a causal few-step streaming generator for efficient interactive generation. Experiments demonstrate improved long-term consistency in both scene recall and dynamic evolution, while preserving these advantages under real-time streaming generation.
           </p>
         </div>
       </div>
@@ -136,7 +140,7 @@
   <div class="hero-body">
     <div class="container is-max-desktop">
       <h2 class="title is-3" style="text-align:center;">Method</h2>
-      <img class="method-figure" src="static/images/overview.png" alt="MotionMem plans a future trajectory in one step, updates scene and dynamic memory, then generates the next video chunk.">
+      <img class="method-figure" src="static/images/overview.png" alt="MotionCast plans a future trajectory in one step, updates scene and dynamic memory, then generates the next video chunk.">
       <p class="caption">
         One shared video diffusion transformer handles both planning and generation. The first denoising step runs in joint RGB–trajectory mode and predicts where each instance will be; the provisional RGB frame from that step is discarded. Predicted tracks then crop historical object appearance, resize it to the future location, and composite it with camera-warped scene memory. The remaining four denoising steps generate RGB only, conditioned on this updated memory. The loop runs online as the model is distilled into a causal few-step streaming generator.
       </p>
@@ -156,7 +160,7 @@
           <h3 class="app-block-title">Qualitative Comparison</h3>
         </div>
         <p class="section-intro caption">
-          The camera pans away as the subject leaves, then returns; the same subject should re-enter farther along its path. HyDRA introduces artifacts, WorldDirector tends toward rigid translation, LiveWorld can fuse inconsistent views, and the streaming baselines either drift or freeze the subject. MotionMem continues the motion and keeps the identity.
+          The camera pans away as the subject leaves, then returns; the same subject should re-enter farther along its path. HyDRA introduces artifacts, WorldDirector tends toward rigid translation, LiveWorld can fuse inconsistent views, and the streaming baselines either drift or freeze the subject. MotionCast continues the motion and keeps the identity.
         </p>
         <div class="compare-stack">
           <video autoplay muted loop playsinline controls>
@@ -177,7 +181,7 @@
           <h3 class="app-block-title">Benchmarks</h3>
         </div>
         <p class="section-intro caption">
-          MBench measures dynamic memory with VQA scores: the camera turns in place so subjects leave and later re-enter. WBench measures general world-generation quality. AR is the causal streaming model and BI is the bidirectional model. Higher is better. MotionMem rows are highlighted, and the best result in each column is in bold.
+          MBench measures dynamic memory with VQA scores: the camera turns in place so subjects leave and later re-enter. WBench measures general world-generation quality. AR is the causal streaming model and BI is the bidirectional model. Higher is better. MotionCast rows are highlighted, and the best result in each column is in bold.
         </p>
 
         <div class="score-block">
@@ -218,7 +222,7 @@
                   <td>90.15</td><td>75.51</td><td>99.07</td><td>89.57</td><td>96.43</td>
                 </tr>
                 <tr class="ours">
-                  <td>MotionMem (5B)</td>
+                  <td>MotionCast (5B)</td>
                   <td class="best">96.53</td><td>88.78</td><td class="best">100.00</td><td class="best">99.13</td><td class="best">98.21</td>
                 </tr>
               </tbody>
@@ -265,7 +269,7 @@
                   <td>73.44</td><td>71.40</td><td>65.20</td><td>74.00</td><td>87.20</td><td>69.40</td>
                 </tr>
                 <tr class="ours">
-                  <td>MotionMem (5B)</td>
+                  <td>MotionCast (5B)</td>
                   <td class="best">75.96</td><td class="best">74.20</td><td>65.20</td><td class="best">77.60</td><td class="best">89.80</td><td class="best">73.00</td>
                 </tr>
               </tbody>
